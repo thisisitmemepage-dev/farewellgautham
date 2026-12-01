@@ -408,7 +408,7 @@ function lvBoss(done){
 /* ---------- finale ---------- */
 function renderWall(){
   const W=S.wishes;
-  const cast=[['Directed by','Gautham'],['Starring','Gautham as The Quiet Reconciler'],['Payment runs','Gautham'],['Bank reconciliations','Gautham, daily, without being asked'],['Payhawk approvals','His Majesty the Payhawk King'],['Prepayments','Calculated by Gautham, to the penny'],['Words spoken in meetings','Few. All correct.'],['Stunt double','None. Irreplaceable.']];
+  const cast=[['Directed by','The Finance Team'],['Starring','Gautham as The Quiet Reconciler'],['Payment runs','Gautham'],['Bank reconciliations','Gautham, daily, without being asked'],['Payhawk approvals','His Majesty the Payhawk King'],['Prepayments','Calculated by Gautham, to the penny'],['Words spoken in meetings','Few. All correct.'],['Stunt double','None. Irreplaceable.']];
   const roll=$('#roll');
   roll.innerHTML=`<h3>Gautham: The Final Reconciliation</h3>${cast.map(c=>`<p>${c[0]}<b>${c[1]}</b></p>`).join('')}
    <h3>Messages from the crew</h3>${W.length?W.map(w=>`<blockquote>${esc(w.msg)}<cite>${esc(w.name)}</cite></blockquote>`).join(''):'<p><b>The crew is still writing. Check back soon.</b></p>'}
