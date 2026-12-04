@@ -178,6 +178,7 @@ window.SUPABASE_ANON_KEY = "sb_publishable_SS0aWtYGa460X7M2a0unWg_TNYKl3wP";
       <div class="row">
         <button class="go" id="toWrite">Leave a wish</button>
         <button class="alt" id="toGame">I'm Gautham. Press start</button>
+        <button id="toWishes">See all the wishes</button>
       </div>
     </div>
   </div>
@@ -216,7 +217,7 @@ window.SUPABASE_ANON_KEY = "sb_publishable_SS0aWtYGa460X7M2a0unWg_TNYKl3wP";
 
 <!-- END -->
 <section id="end" class="screen" hidden>
-  <div class="ach"><span class="trophy">★</span><div><b>Achievement unlocked: Legend of the Ledger</b><br><span style="color:#b9b2d6">All 4 levels cleared. Bank difference: £0.00. Rolling credits…</span></div></div>
+  <div class="ach" id="ach"><span class="trophy">★</span><div><b>Achievement unlocked: Legend of the Ledger</b><br><span style="color:#b9b2d6">All 4 levels cleared. Bank difference: £0.00. Rolling credits…</span></div></div>
   <div class="credits"><div class="roll" id="roll"></div></div>
   <h2 style="font-size:clamp(26px,5vw,38px);margin-top:36px">Your wishes, uncensored</h2>
   <div class="wall" id="wall"></div>
@@ -417,7 +418,8 @@ function renderWall(){
   roll.style.animation='none';void roll.offsetWidth;roll.style.animation='';
   $('#wall').innerHTML=W.length?W.map(w=>`<div class="sticky" style="background:${COLORS.includes(w.color)?w.color:COLORS[0]}">${esc(w.msg)}<b>— ${esc(w.name)}</b></div>`).join(''):'<p class="sub" style="grid-column:1/-1">No wishes yet. The team is still typing.</p>';
 }
-function finish(){show('end');renderWall();loadWishes()}
+function finish(){$('#ach').hidden=false;show('end');renderWall();loadWishes()}
+function showWishes(){$('#ach').hidden=true;show('end');renderWall();loadWishes()}
 function startGame(){S.lvl=0;show('game');intro()}
 
 $('#toWrite').onclick=()=>show('write');
@@ -425,7 +427,9 @@ $('#back1').onclick=()=>show('home');
 $('#toGame').onclick=startGame;
 $('#replay').onclick=startGame;
 $('#home2').onclick=()=>{location.hash='';show('home')};
-if(location.hash==='#gautham')startGame();
+$('#toWishes').onclick=showWishes;
+if(location.hash==='#gautham'){$('#toWishes').hidden=true;startGame()}
+else if(location.hash==='#wishes')showWishes();
 }
 </script>
 </body>
